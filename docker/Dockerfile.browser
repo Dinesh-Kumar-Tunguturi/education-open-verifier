@@ -1,0 +1,16 @@
+FROM mcr.microsoft.com/playwright/python:v1.48.0-jammy
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    BROWSER_HEADLESS=true \
+    ALLOW_LIVE_PORTAL=false
+
+WORKDIR /app
+
+COPY backend/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
+
+COPY backend /app
+
+# Chromium already present in base image; keep headless-only policy in app code.
+CMD ["celery", "-A", "config", "worker", "-l", "info", "-Q", "celery,browser"]

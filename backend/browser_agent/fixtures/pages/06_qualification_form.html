@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Qualification Selection Form</title></head>
+<body>
+  <h1>MGU — Qualification / Exam Type</h1>
+  <form method="GET" action="/07_results_table.html">
+    <label>Student Name</label>
+    <input name="student_name" type="text" />
+    <label>Hall Ticket Number</label>
+    <input name="ht_no" type="text" required />
+    <fieldset>
+      <legend>Qualification</legend>
+      <label><input type="radio" name="qualification" value="UG" required /> Undergraduate</label>
+      <label><input type="radio" name="qualification" value="PG" /> Postgraduate</label>
+    </fieldset>
+    <label>Examination Type</label>
+    <select name="exam_type">
+      <option value="REGULAR">Regular</option>
+      <option value="SUPPLY">Supplementary</option>
+    </select>
+    <label>Semester</label>
+    <select name="semester">
+      <option value="">N/A</option>
+      <option value="1">I</option>
+      <option value="2">II</option>
+    </select>
+    <button type="submit">Search</button>
+  </form>
+</body>
+</html>

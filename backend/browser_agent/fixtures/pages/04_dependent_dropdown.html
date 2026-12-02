@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Dependent Dropdown Form</title>
+<script>
+function syncBranch() {
+  const course = document.getElementById('course').value;
+  const branch = document.getElementById('branch');
+  branch.innerHTML = '';
+  const map = {
+    BTECH: [['CSE','CSE'],['ECE','ECE']],
+    MBA: [['FIN','Finance'],['HR','HR']],
+  };
+  (map[course] || []).forEach(([v,l]) => {
+    const o = document.createElement('option'); o.value=v; o.textContent=l; branch.appendChild(o);
+  });
+}
+</script>
+</head>
+<body>
+  <h1>Kakatiya — Dependent Course/Branch</h1>
+  <form method="GET" action="/08_plaintext_result.html">
+    <label>Registration Number</label>
+    <input name="regno" required />
+    <label>Course</label>
+    <select id="course" name="course" required onchange="syncBranch()">
+      <option value="">--</option>
+      <option value="BTECH">B.Tech</option>
+      <option value="MBA">MBA</option>
+    </select>
+    <label>Branch</label>
+    <select id="branch" name="branch" required></select>
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>

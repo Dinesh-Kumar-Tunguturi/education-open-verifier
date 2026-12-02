@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Passing Year Form</title></head>
+<body>
+  <h1>Telangana University — Year Selection</h1>
+  <form method="GET" action="/07_results_table.html">
+    <label>Roll Number</label>
+    <input name="rollno" type="text" required />
+    <label>Passed Out Year / Examination Year</label>
+    <select name="year" required>
+      <option value="">--</option>
+      <option value="2019">2019</option>
+      <option value="2020">2020</option>
+      <option value="2021">2021</option>
+      <option value="2022">2022</option>
+    </select>
+    <input type="hidden" name="src" value="year-form" />
+    <button type="submit">Verify</button>
+  </form>
+</body>
+</html>

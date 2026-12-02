@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Slow Loading Page</title>
+<script>
+  // Simulate delayed content appearance
+  setTimeout(() => {
+    document.getElementById('late').textContent = 'Delayed form ready';
+  }, 1500);
+</script>
+</head>
+<body>
+  <h1>Slow Portal</h1>
+  <p id="late">Loading…</p>
+  <form method="GET" action="/07_results_table.html" style="margin-top:2rem">
+    <label>HT No</label>
+    <input name="htno" required />
+    <button type="submit">Go</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,105 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: eduagent
+      POSTGRES_USER: eduagent
+      POSTGRES_PASSWORD: eduagent
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init-audit.sql:/docker-entrypoint-initdb.d/01-audit.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eduagent -d eduagent"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    env_file: .env.example
+    environment:
+      DATABASE_URL: postgres://eduagent:eduagent@db:5432/eduagent
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      CELERY_TASK_ALWAYS_EAGER: "false"
+      DJANGO_DEBUG: "true"
+      DJANGO_SECRET_KEY: dev-compose-secret-change-me
+      LLM_PROVIDER: fake
+      ALLOW_LIVE_PORTAL: "false"
+      EMAIL_OUTBOUND_BACKEND: mock
+      EMAIL_INBOUND_BACKEND: mock
+      EVIDENCE_LOCAL_PATH: /data/evidence
+    volumes:
+      - evidence:/data/evidence
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  worker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.browser
+    environment:
+      DATABASE_URL: postgres://eduagent:eduagent@db:5432/eduagent
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      DJANGO_SECRET_KEY: dev-compose-secret-change-me
+      LLM_PROVIDER: fake
+      ALLOW_LIVE_PORTAL: "false"
+      BROWSER_HEADLESS: "true"
+      EMAIL_OUTBOUND_BACKEND: mock
+      EVIDENCE_LOCAL_PATH: /data/evidence
+    volumes:
+      - evidence:/data/evidence
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  beat:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    command: celery -A config beat -l info
+    environment:
+      DATABASE_URL: postgres://eduagent:eduagent@db:5432/eduagent
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      DJANGO_SECRET_KEY: dev-compose-secret-change-me
+    depends_on:
+      - redis
+      - api
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
+  evidence:

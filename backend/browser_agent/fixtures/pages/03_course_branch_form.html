@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Course and Branch Form</title></head>
+<body>
+  <h1>JNTUH — Course / Branch Verification</h1>
+  <form method="GET" action="/07_results_table.html">
+    <label>Hall Ticket / HT No.</label>
+    <input name="hallticket" type="text" required />
+    <label>Course / Degree</label>
+    <select name="course" required>
+      <option value="">--select--</option>
+      <option value="BTECH">B.Tech</option>
+      <option value="MTECH">M.Tech</option>
+      <option value="MBA">MBA</option>
+    </select>
+    <label>Branch</label>
+    <select name="branch" required>
+      <option value="">--select--</option>
+      <option value="CSE">Computer Science</option>
+      <option value="ECE">Electronics</option>
+      <option value="ME">Mechanical</option>
+    </select>
+    <button type="submit">Get Result</button>
+  </form>
+</body>
+</html>
